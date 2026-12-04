@@ -20,6 +20,22 @@ Desktop's interactive Harness and Community Server runner registration are avail
 | Connect a coding runner | Choose a published `mockarty-coder-runner` for your platform from [Downloads](https://mockarty.ru/downloads#coding-runner), verify its checksum and [configure trust with your server](https://mockarty.ru/docs/ai-components#trust-setup). |
 | Use Android | Look for the signed **Mockarty Mobile** package on the [Android downloads page](https://mockarty.ru/downloads#android-mobile). Connect to the server or Cloud account where your team works. **Companion** is for a device you want to pair for testing. |
 
+## Connect an MCP client
+
+Copy the connection URL from your installation and create a token scoped to the
+Space and actions the client needs. In a terminal where
+`MOCKARTY_MCP_TOKEN` is already set from your secret store, run:
+
+```bash
+codex mcp add mockarty --url "$MOCKARTY_MCP_URL" --bearer-token-env-var MOCKARTY_MCP_TOKEN
+```
+
+Set `MOCKARTY_MCP_URL` to the installation's MCP URL ending in `/mcp`. For a
+remote installation use its published HTTPS endpoint. Restart your Codex
+session, then ask it to run `current_namespace` and identify the available
+Space. Copy [AGENTS.md](AGENTS.md) and the [Mockarty MCP skill](.agents/skills/mockarty-mcp/SKILL.md)
+into the working repository if you want these instructions in that project.
+
 ## Start Community Server with Docker
 
 Clone this release repository. In the following commands, use the image tag listed in the [release notes](https://github.com/mockarty/releases/releases), for a release with a published server image. Run the commands from the cloned directory in Bash or Zsh.
@@ -97,6 +113,23 @@ For gRPC, WebSocket, broker and socket mocks, use the [protocol listeners built 
 | Развернуть сервер для команды | Используйте [руководство по развёртыванию](https://mockarty.ru/docs/deployment-guide) и передайте команде HTTPS-адрес. |
 | Подключить кодер-раннер | Выберите опубликованный `mockarty-coder-runner` для своей платформы на [странице загрузок](https://mockarty.ru/downloads?lang=ru#coding-runner), сверьте контрольную сумму и [настройте доверие к серверу](https://mockarty.ru/docs/ai-components?lang=ru#настройка-доверия). |
 | Работать с Android | Выберите подписанный **Mockarty Mobile** на [странице загрузок Android](https://mockarty.ru/downloads?lang=ru#android-mobile) и подключитесь к серверу или аккаунту Cloud, где работает команда. **Companion** позволяет подключить устройство для тестирования. |
+
+### Подключение клиента MCP
+
+Скопируйте адрес подключения из своей установки и создайте токен с доступом
+к нужному Space и операциям. В терминале, где `MOCKARTY_MCP_TOKEN` уже задан из
+хранилища секретов, выполните:
+
+```bash
+codex mcp add mockarty --url "$MOCKARTY_MCP_URL" --bearer-token-env-var MOCKARTY_MCP_TOKEN
+```
+
+Задайте `MOCKARTY_MCP_URL` как адрес MCP вашей установки с окончанием `/mcp`.
+Для удалённой установки используйте её опубликованный HTTPS-адрес.
+Перезапустите сессию Codex и попросите её вызвать `current_namespace`, чтобы
+проверить доступное пространство. Для сохранения инструкций в рабочем
+репозитории скопируйте [AGENTS.md](AGENTS.md) и
+[скилл Mockarty MCP](.agents/skills/mockarty-mcp/SKILL.md).
 
 ### Запуск Community Server в Docker
 
