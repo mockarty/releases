@@ -3,6 +3,15 @@ Version 1.0, 2024
 
 Copyright (c) 2026 Artem Orlovich. All Rights Reserved.
 
+For Mockarty Server installed in the licensee's or customer's own
+environment, see the standalone Community Server License at the end of
+this file in English and Russian. It governs the on-premises uses that
+it covers, including Community Server use without a license key.
+
+The separate Mobile and Companion terms at https://mockarty.ru/legal/mobile
+govern installation and use of those Android apps. The server or Cloud service
+you connect to has its own applicable terms.
+
 NOTICE: All information contained herein is, and remains the property of
 Artem Orlovich and its suppliers, if any. The intellectual and technical
 concepts contained herein are proprietary to Artem Orlovich and its
@@ -44,20 +53,27 @@ permissions granted by this License.
 
 2. GRANT OF LICENSE
 
-Subject to Your compliance with this Agreement and possession of a valid
-License Key:
+Subject to Your compliance with this Agreement and, for features that
+require a License Key, possession of a valid License Key:
 
 (a) The Licensor grants You a limited, non-exclusive, non-transferable,
     non-sublicensable, revocable license to use the Software solely for
     Your internal business purposes and in accordance with the terms and
-    limitations specified in Your License Key.
+    limitations in Your License Key where one is required.
 
 (b) You may use Generated Code solely in conjunction with a validly
     licensed instance of the Software. Generated Code is a derivative
     work of the Software and subject to this License.
 
-(c) The scope of Your license (number of users, namespaces, mocks,
-    features, and duration) is determined by Your License Key.
+(c) A License Key determines the scope and duration of the features it
+    grants.
+
+(d) You may install and run the features offered without a License Key
+    in official distributions of Mockarty Desktop, the Mockarty CLI and
+    Mockarty runners. You may use those features for Your work and for
+    work You perform for customers. A connected service applies its own
+    terms, access controls and feature entitlements. The separate
+    Community Server License governs the on-premises Server uses it covers.
 
 3. RESTRICTIONS
 
@@ -135,9 +151,8 @@ You shall NOT:
 
 6. LICENSE KEY AND VERIFICATION
 
-(a) The Software requires a valid License Key for operation. The License
-    Key is cryptographically signed and encodes the specific terms of
-    Your license.
+(a) Features offered under a License Key require a valid License Key.
+    The License Key encodes the terms of that grant.
 
 (b) The Software may periodically verify the validity of the License Key,
     including contacting the Licensor's license verification servers.
@@ -241,10 +256,121 @@ country, entity, or person prohibited by applicable laws.
 
 For licensing inquiries, permissions, and commercial agreements:
 Artem Orlovich
-Email: orlovich.artem@gmail.com
+Email: info@mockarty.ru
 
 ==========================================================================
 
 BY USING THE SOFTWARE, YOU ACKNOWLEDGE THAT YOU HAVE READ THIS AGREEMENT,
 UNDERSTAND IT, AND AGREE TO BE BOUND BY ITS TERMS AND CONDITIONS. IF YOU
 DO NOT AGREE TO THESE TERMS, DO NOT USE THE SOFTWARE.
+--------------------------------------------------------------------------
+
+# Mockarty Community Server License
+
+Version v2.0
+
+## 1. Who this agreement covers
+
+Artem Orlovich, the copyright holder of Mockarty, grants the rights in this agreement to you or the organisation you represent. If you accept on behalf of an organisation, you must be authorised to do so. These terms apply to Mockarty Server installed in an environment controlled by you or by the customer using the installation. A separate written Enterprise or OEM agreement governs the rights it expressly covers. Mockarty Cloud is subject to its own terms.
+
+For on-premises use covered here, this agreement takes precedence over the general Mockarty Software License Agreement. The Russian text of this agreement prevails in case of a difference in meaning.
+
+## 2. Free on-premises use
+
+You receive a royalty-free, non-exclusive, non-transferable licence to install, run and make backup copies of Community Server for as long as you comply with this agreement. You may keep using the installed version indefinitely. The published Community allowances will be maintained throughout the same major version of Community Server.
+
+Community Server runs offline without a licence key or a Mockarty account. One new installation includes five workspaces including Sandbox, and five seats in each of seven modules: mocks, testing, reliability, basic fuzz testing, test management, work management and contract testing. A seat allows its assigned account to perform operations that require a seat. Read access follows the roles you assign. Creating accounts and connecting devices do not consume seats by themselves. Community has no separate limit on the number of accounts or connected devices.
+
+There are no licence quotas on the volume of data, test runs or compute you supply in your own environment. The same edition rules apply when you use the UI, API, CLI, CI or MCP. Technical limits and the terms of services you connect still apply.
+
+## 3. Work for your organisation and your customers
+
+You may charge for work you perform for customers. An integrator may install and configure Mockarty in a customer's own environment on the customer's behalf. The customer uses its installation under its own applicable licence. A customer system may connect to mock or test endpoints used in this work. That connection does not grant access to the Mockarty service or its administration.
+
+You may use and share results, reports, mock definitions and other outputs you are entitled to use. You may run generated code and servers independently and provide them to customers as part of your projects. Keep applicable notices and observe the licences of any included third-party components. This permission covers the output. Selling or distributing Mockarty itself requires a separate licence.
+
+You may develop and share your own plugins, mock kits and similar extensions subject to the rights in their contents. You may publish honest comparisons and benchmarks that state the tested version and material test conditions. You may use the product name to identify the software in those comparisons.
+
+## 4. Enterprise and pilots
+
+Enterprise requires a valid licence key for the additional modules, capacity and autonomous features it grants. The standard Enterprise pilot runs for 30 days. Its capacity and term are shown at issuance. An on-premises installation falls back to Community when its Enterprise or pilot licence expires. Existing data remains available for reading and export within applicable access permissions. If more seats remain assigned than Community allows in a module, an administrator can redistribute the seats to resume writes in that module.
+
+Interactive assistant and harness sessions, manual workflows, ordinary test schedules, CI and reminders may be used in Community. Independent AI missions started from a schedule, trigger or incoming event, permanent autonomous agents and external A2A execution require Enterprise. You must respect licensing checks, including the checks at the point an autonomous mission starts.
+
+## 5. Providing Mockarty itself to others
+
+You may use Mockarty to do your work, including for customers. You may not make Mockarty itself what you sell. A separate written OEM agreement is required to provide third parties with hosted or managed access to Mockarty as a service, to resell or sublicense Mockarty or its licence keys, to distribute Mockarty itself, or to embed its functionality in a product you provide to third parties. Contact info@mockarty.ru to discuss OEM terms.
+
+## 6. Ownership and permitted use
+
+Mockarty and its proprietary components remain the property of their respective rights holders. You keep your rights in the data and content you supply. The software licence grants the output permissions in section 3. Separate third-party licences continue to govern their components.
+
+Keep copyright, licence and proprietary notices intact. You may not bypass licence checks, seat or workspace limits, authentication or security controls. You may not reverse engineer the software except to the extent permitted by mandatory law. Use test and automation functions only on systems you own or have permission to test. You are responsible for the permissions and settings of your installation.
+
+## 7. Term and termination
+
+This agreement takes effect when you accept it. You may stop using the software at any time. A material breach may result in termination of the licence, subject to applicable law. On termination for breach, cease using the software and remove copies of it. Your data and your previously supplied or generated output that can be used under section 3 remain yours to retain, subject to applicable third-party rights and law. The expiry of an Enterprise or pilot key follows section 4.
+
+## 8. Warranty, liability and applicable law
+
+The software is provided as is and as available. To the fullest extent permitted by applicable law, the licensor disclaims implied warranties and liability for indirect or consequential losses. Any aggregate liability under this agreement is limited to the licence fees you paid in the twelve months before the claim, to the extent such a limit is permitted. A separate written agreement may provide support or service commitments for its own scope. Non-waivable rights and remedies remain available.
+
+This agreement is governed by the laws of the Russian Federation, subject to applicable mandatory rules. To the extent permitted by applicable law, a dispute between commercial parties shall be resolved in accordance with the arbitration rules of the International Commercial Arbitration Court at the Chamber of Commerce and Industry of the Russian Federation. Mandatory jurisdiction and consumer protections prevail when applicable.
+
+Contact the licensor at info@mockarty.ru for licensing, permissions and agreements.
+
+==========================================================================
+
+# Лицензия Mockarty Community Server
+
+Версия v2.0
+
+## 1. К кому применяется соглашение
+
+Артем Орлович, правообладатель Mockarty, предоставляет предусмотренные соглашением права вам или организации, которую вы представляете. Принимая соглашение от имени организации, вы должны иметь соответствующие полномочия. Эти условия применяются к Mockarty Server, установленному в контуре под управлением вас или заказчика, который использует инсталляцию. Отдельный письменный договор Enterprise или OEM регулирует права, прямо предусмотренные этим договором. Для Mockarty Cloud действуют собственные условия.
+
+При использовании в своём контуре по настоящему соглашению оно имеет приоритет над общим Лицензионным соглашением на программное обеспечение Mockarty. При расхождении смысла версий настоящего соглашения приоритет имеет русский текст.
+
+## 2. Бесплатное использование в своём контуре
+
+Вы получаете безвозмездную неисключительную непередаваемую лицензию на установку, запуск и создание резервных копий Community Server при соблюдении настоящего соглашения. Вы можете бессрочно пользоваться установленной версией. Опубликованные лимиты Community сохраняются в пределах одной мажорной версии Community Server.
+
+Community Server работает офлайн без лицензионного ключа и учётной записи у Mockarty. Новая инсталляция включает пять рабочих пространств вместе с Sandbox и пять мест в каждом из семи модулей: моки, тестирование, надёжность, базовый фаззинг, управление тестированием, управление работой и тестирование контрактов. Место позволяет назначенной учётной записи выполнять операции, для которых требуется место. Доступ на чтение определяется выданными ролями. Создание учётных записей и подключение устройств сами по себе не расходуют места. В Community нет отдельного лимита на количество учётных записей или подключённых устройств.
+
+Лицензия не ограничивает объём данных, количество прогонов или вычислительные ресурсы в вашем контуре. Правила редакции одинаковы для интерфейса, API, CLI, CI и MCP. Действуют технические ограничения и условия подключённых вами сервисов.
+
+## 3. Работа для своей организации и заказчиков
+
+Вы можете брать плату за работу, выполненную для заказчиков. Интегратор вправе установить и настроить Mockarty в контуре заказчика от его имени. Заказчик использует инсталляцию по применимой к нему лицензии. Система заказчика может обращаться к тестовым эндпоинтам и мокам, используемым в этой работе. Такое обращение не даёт доступа к сервису Mockarty и его администрированию.
+
+Вы можете использовать и передавать результаты, отчёты, описания моков и другие материалы, на которые у вас есть права. Вы можете запускать сгенерированные код и серверы независимо и передавать их заказчикам в составе своих проектов. Сохраняйте применимые уведомления и соблюдайте лицензии включённых сторонних компонентов. Это разрешение относится к результатам работы. Продажа или распространение самого Mockarty требуют отдельной лицензии.
+
+Вы можете создавать и распространять собственные плагины, наборы моков и другие расширения с соблюдением прав на их содержимое. Вы можете публиковать добросовестные сравнения и результаты измерений с указанием проверенной версии и существенных условий проверки. В таких сравнениях можно указывать название продукта.
+
+## 4. Enterprise и пилот
+
+Для дополнительных модулей, ёмкости и автономных возможностей Enterprise требуется действующий лицензионный ключ. Стандартный пилот Enterprise длится 30 дней. Его ёмкость и срок указываются при выдаче. После окончания лицензии Enterprise или пилота инсталляция в своём контуре переходит в Community. Существующие данные доступны для чтения и экспорта в пределах выданных прав. Если в модуле назначено больше мест, чем допускает Community, администратор может перераспределить их для возобновления записи в этом модуле.
+
+В Community доступны интерактивные сессии ассистента и харнесса, ручные процессы, обычные расписания тестов, CI и напоминания. Самостоятельные ИИ-миссии по расписанию, триггеру или входящему событию, постоянные автономные агенты и внешний A2A-исполнитель требуют Enterprise. Соблюдайте лицензионные проверки, в том числе в момент запуска автономной миссии.
+
+## 5. Предоставление Mockarty третьим лицам
+
+Вы вправе использовать Mockarty, чтобы выполнять свою работу, в том числе для клиентов. Вы не вправе делать Mockarty тем, что вы продаёте. Отдельный письменный договор OEM требуется для предоставления сторонним лицам размещённого или управляемого доступа к Mockarty как сервису, перепродажи Mockarty или его ключей, сублицензирования, распространения самого Mockarty или встраивания его функциональности в продукт, который вы предоставляете сторонним лицам. По вопросам OEM обращайтесь на info@mockarty.ru.
+
+## 6. Права и допустимое использование
+
+Права на Mockarty и его проприетарные компоненты сохраняются за соответствующими правообладателями. Вы сохраняете свои права на внесённые данные и материалы. Права на использование результатов определены разделом 3. На сторонние компоненты продолжают распространяться их собственные лицензии.
+
+Сохраняйте уведомления об авторских и лицензионных правах и иные обозначения правообладателей. Запрещается обходить лицензионные проверки, лимиты мест и пространств, аутентификацию и средства защиты. Обратная разработка запрещена за исключением случаев, разрешённых императивными нормами закона. Тестируйте и автоматизируйте работу только в системах, которыми вы владеете или на тестирование которых у вас есть разрешение. Вы отвечаете за права доступа и настройки своей инсталляции.
+
+## 7. Срок действия и прекращение
+
+Соглашение вступает в силу с момента принятия. Вы можете прекратить пользоваться программой в любое время. Существенное нарушение может повлечь прекращение лицензии в соответствии с применимым законодательством. При прекращении в связи с нарушением прекратите использование программы и удалите её копии. Вы вправе сохранить свои данные и ранее внесённые или полученные результаты, которыми вправе пользоваться по разделу 3, с учётом применимого закона и прав третьих лиц. При окончании ключа Enterprise или пилота применяется раздел 4.
+
+## 8. Гарантии, ответственность и применимое право
+
+Программа предоставляется «как есть» и по мере доступности. В пределах, допускаемых законом, правообладатель отказывается от подразумеваемых гарантий и ответственности за косвенные убытки. Совокупная ответственность по этому соглашению ограничивается лицензионной платой за двенадцать месяцев до предъявления требования в той мере, в которой закон допускает такое ограничение. Отдельный письменный договор может предусматривать поддержку или обязательства по уровню обслуживания в своей области. Права и средства защиты, которые нельзя ограничить договором, сохраняются.
+
+К соглашению применяется право Российской Федерации с учётом действующих императивных норм. Споры между коммерческими сторонами разрешаются по правилам Международного коммерческого арбитражного суда при Торгово-промышленной палате Российской Федерации в той мере, в которой это допускается применимым законом. Обязательные правила подсудности и защиты потребителей имеют приоритет, когда они применимы.
+
+По вопросам лицензирования, разрешений и договоров обращайтесь на info@mockarty.ru.

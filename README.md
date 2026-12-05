@@ -4,9 +4,9 @@
 
 [Русская версия](#mockarty-community-на-русском) · [Downloads](https://mockarty.ru/downloads) · [Documentation](https://mockarty.ru/docs) · [GitHub releases](https://github.com/mockarty/releases/releases)
 
-> The first Community release is in preparation. The Community instructions below apply when a release lists Community Server support. Older preview downloads are available in Releases with their original release notes.
+Use the release notes to choose a Community Server build and verify the files included in that release.
 
-Use Mockarty to mock APIs, run tests, and share results with your team. **Community Server runs on your own machine or server without a licence key or a Mockarty Cloud account.** It includes ten workspaces and five seats in each core module: mocks, testing, reliability, basic fuzz testing, test case management, work management, and contract testing.
+Use Mockarty to mock APIs, run tests, and share results with your team. **Community Server runs on your own machine or server without a licence key or a Mockarty Cloud account.** A new installation includes five workspaces, including Sandbox, and five seats in each core module: mocks, testing, reliability, basic fuzz testing, test case management, work management, and contract testing.
 
 Desktop's interactive Harness and Community Server runner registration are available without an Enterprise licence. The autonomous mission engine requires Enterprise. Access to a team workspace follows the roles granted on that server.
 
@@ -22,19 +22,10 @@ Desktop's interactive Harness and Community Server runner registration are avail
 
 ## Connect an MCP client
 
-Copy the connection URL from your installation and create a token scoped to the
-Space and actions the client needs. In a terminal where
-`MOCKARTY_MCP_TOKEN` is already set from your secret store, run:
-
-```bash
-codex mcp add mockarty --url "$MOCKARTY_MCP_URL" --bearer-token-env-var MOCKARTY_MCP_TOKEN
-```
-
-Set `MOCKARTY_MCP_URL` to the installation's MCP URL ending in `/mcp`. For a
-remote installation use its published HTTPS endpoint. Restart your Codex
-session, then ask it to run `current_namespace` and identify the available
-Space. Copy [AGENTS.md](AGENTS.md) and the [Mockarty MCP skill](.agents/skills/mockarty-mcp/SKILL.md)
-into the working repository if you want these instructions in that project.
+Follow the [MCP setup guide](docs/MCP.md) to connect Codex to Desktop or
+Server. Use the [Mockarty MCP skill](.agents/skills/mockarty-mcp/SKILL.md) for
+product docs, shared Space knowledge, API and load tests, browser checks,
+contracts, test cases, plans and Tracker.
 
 ## Start Community Server with Docker
 
@@ -48,12 +39,13 @@ printf 'Set a strong password for admin: '
 read -rs FIRST_ADMIN_PASSWORD
 printf '\n'
 export FIRST_ADMIN_PASSWORD
+docker compose -f deploy/docker-compose.community.yml run --rm --no-deps mockarty --migrate init-production
 docker compose -f deploy/docker-compose.community.yml up -d
 ```
 
 Open <http://127.0.0.1:5770/ui/> and sign in as `admin` with the password you entered. Review and accept the Community terms on first sign-in.
 
-The example binds the HTTP port to loopback and persists SQLite data in the `community_data` volume. To stop it, run `docker compose -f deploy/docker-compose.community.yml stop` in the same terminal. Keep the volume if you want to retain your data. For a shared server, follow the HTTPS setup in the deployment guide.
+The initialization command is for an empty database. Follow the [upgrade guide](https://mockarty.ru/docs/upgrade-rollback) for an existing installation. The example binds the HTTP port to loopback and persists SQLite data in the `community_data` volume. To stop it, run `docker compose -f deploy/docker-compose.community.yml stop` in the same terminal. Keep the volume if you want to retain your data. For a shared server, follow the HTTPS setup in the deployment guide.
 
 ## Run a native server binary
 
@@ -65,6 +57,7 @@ printf 'Set a strong password for admin: '
 read -rs FIRST_ADMIN_PASSWORD
 printf '\n'
 export FIRST_ADMIN_PASSWORD
+DB_USE=sqlite DB_DSN="$PWD/mockarty.db" ./mockarty --migrate init-production
 DB_USE=sqlite DB_DSN="$PWD/mockarty.db" CACHE_TYPE=inmemory \
   HTTP_BIND_ADDR=127.0.0.1 HTTP_PORT=5770 AUTH_BASE_URL=http://127.0.0.1:5770 \
   COOKIE_SECURE=false FIRST_ADMIN_LOGIN=admin ./mockarty
@@ -98,9 +91,9 @@ For gRPC, WebSocket, broker and socket mocks, use the [protocol listeners built 
 
 [English](#mockarty-community) · [Скачать](https://mockarty.ru/downloads) · [Документация](https://mockarty.ru/docs) · [Релизы GitHub](https://github.com/mockarty/releases/releases)
 
-> Первый релиз Community готовится. Инструкции ниже подходят для версий, в описании которых указана поддержка Community Server. Предыдущие предварительные сборки и их описания доступны в Releases.
+Выберите сборку Community Server и сверьте состав файлов с описанием релиза.
 
-В Mockarty можно создавать моки API, запускать тесты и делиться результатами с командой. **Community Server работает на вашем компьютере или сервере без лицензионного ключа и учётной записи Mockarty Cloud.** Доступны десять пространств и пять мест в каждом из семи модулей: моки, тестирование, надёжность, базовый фаззинг, управление тестированием, управление работой и тестирование контрактов.
+В Mockarty можно создавать моки API, запускать тесты и делиться результатами с командой. **Community Server работает на вашем компьютере или сервере без лицензионного ключа и учётной записи Mockarty Cloud.** Новая установка включает пять пространств, в том числе Sandbox, и пять мест в каждом из семи модулей: моки, тестирование, надёжность, базовый фаззинг, управление тестированием, управление работой и тестирование контрактов.
 
 Ручной харнесс в Desktop и подключение раннеров к Community Server доступны без лицензии Enterprise. Движок автономных миссий требует Enterprise. Доступ к командному пространству определяется ролями на выбранном сервере.
 
@@ -116,20 +109,11 @@ For gRPC, WebSocket, broker and socket mocks, use the [protocol listeners built 
 
 ### Подключение клиента MCP
 
-Скопируйте адрес подключения из своей установки и создайте токен с доступом
-к нужному Space и операциям. В терминале, где `MOCKARTY_MCP_TOKEN` уже задан из
-хранилища секретов, выполните:
-
-```bash
-codex mcp add mockarty --url "$MOCKARTY_MCP_URL" --bearer-token-env-var MOCKARTY_MCP_TOKEN
-```
-
-Задайте `MOCKARTY_MCP_URL` как адрес MCP вашей установки с окончанием `/mcp`.
-Для удалённой установки используйте её опубликованный HTTPS-адрес.
-Перезапустите сессию Codex и попросите её вызвать `current_namespace`, чтобы
-проверить доступное пространство. Для сохранения инструкций в рабочем
-репозитории скопируйте [AGENTS.md](AGENTS.md) и
-[скилл Mockarty MCP](.agents/skills/mockarty-mcp/SKILL.md).
+Подключите Codex к Desktop или Server по [инструкции MCP](docs/MCP.md#подключение-на-русском).
+В [скилле Mockarty MCP](.agents/skills/mockarty-mcp/SKILL.md) описано, как
+искать документацию и знания пространства, создавать и запускать API- и
+нагрузочные тесты, проверять браузерные сценарии и контракты, вести
+тест-кейсы, планы и задачи.
 
 ### Запуск Community Server в Docker
 
@@ -143,12 +127,13 @@ printf 'Задайте надёжный пароль для admin: '
 read -rs FIRST_ADMIN_PASSWORD
 printf '\n'
 export FIRST_ADMIN_PASSWORD
+docker compose -f deploy/docker-compose.community.yml run --rm --no-deps mockarty --migrate init-production
 docker compose -f deploy/docker-compose.community.yml up -d
 ```
 
 Откройте <http://127.0.0.1:5770/ui/> и войдите как `admin` с паролем, который вы ввели. При первом входе прочитайте и примите условия Community.
 
-Пример привязывает HTTP-порт к loopback и сохраняет SQLite в томе `community_data`. Чтобы остановить сервер, выполните `docker compose -f deploy/docker-compose.community.yml stop` в том же терминале. Сохраните том, чтобы сохранить данные. Для общего сервера настройте HTTPS по руководству по развёртыванию.
+Команда инициализации предназначена для пустой базы. Для существующей установки используйте [руководство по обновлению](https://mockarty.ru/docs/upgrade-rollback?lang=ru). Пример привязывает HTTP-порт к loopback и сохраняет SQLite в томе `community_data`. Чтобы остановить сервер, выполните `docker compose -f deploy/docker-compose.community.yml stop` в том же терминале. Сохраните том, чтобы сохранить данные. Для общего сервера настройте HTTPS по руководству по развёртыванию.
 
 ### Запуск серверного бинарника
 
@@ -160,6 +145,7 @@ printf 'Задайте надёжный пароль для admin: '
 read -rs FIRST_ADMIN_PASSWORD
 printf '\n'
 export FIRST_ADMIN_PASSWORD
+DB_USE=sqlite DB_DSN="$PWD/mockarty.db" ./mockarty --migrate init-production
 DB_USE=sqlite DB_DSN="$PWD/mockarty.db" CACHE_TYPE=inmemory \
   HTTP_BIND_ADDR=127.0.0.1 HTTP_PORT=5770 AUTH_BASE_URL=http://127.0.0.1:5770 \
   COOKIE_SECURE=false FIRST_ADMIN_LOGIN=admin ./mockarty
