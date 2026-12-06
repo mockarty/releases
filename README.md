@@ -14,7 +14,7 @@ Desktop's interactive Harness and Community Server runner registration are avail
 
 | What you want to do | Where to start |
 |---|---|
-| Work on your computer | Install **Mockarty Desktop** from [Downloads](https://mockarty.ru/downloads) and choose local mode. You can connect it later to a team server or to [Mockarty Cloud](https://cloud.mockarty.ru/). |
+| Work on your computer | Check [Downloads](https://mockarty.ru/downloads) for a **Mockarty Desktop** installer for your platform. After installing, choose local mode or connect to a team server or [Mockarty Cloud](https://cloud.mockarty.ru/). |
 | Run Community Server on your machine | Start [one container](#start-community-server-with-docker) or run a [native binary](#run-a-native-server-binary). |
 | Set up a server for your team | Follow the [server deployment guide](https://mockarty.ru/docs/deployment-guide) and give your team the HTTPS address. |
 | Connect a coding runner | Choose a published `mockarty-coder-runner` for your platform from [Downloads](https://mockarty.ru/downloads#coding-runner), verify its checksum and [configure trust with your server](https://mockarty.ru/docs/ai-components#trust-setup). |
@@ -49,7 +49,7 @@ The initialization command is for an empty database. Follow the [upgrade guide](
 
 ## Run a native server binary
 
-Choose a [GitHub release](https://github.com/mockarty/releases/releases) that lists Community Server support and the `mockarty` binary for your operating system and CPU. Compare its SHA‑256 with the matching entry in `checksums.txt` from that release. On macOS and Linux, name the file `mockarty`, open its directory, and run:
+Choose a [GitHub release](https://github.com/mockarty/releases/releases) that lists Community Server and download the `mockarty` archive for your operating system and CPU. Compare the archive's SHA‑256 with the matching entry in `checksums.txt` from that release. Extract the archive, open the directory containing `mockarty`, and run:
 
 ```bash
 chmod +x ./mockarty
@@ -101,7 +101,7 @@ For gRPC, WebSocket, broker and socket mocks, use the [protocol listeners built 
 
 | Задача | Куда идти |
 |---|---|
-| Работать на своём компьютере | Установите **Mockarty Desktop** со [страницы загрузок](https://mockarty.ru/downloads) и выберите локальный режим. Позже можно подключить командный сервер или [Mockarty Cloud](https://cloud.mockarty.ru/). |
+| Работать на своём компьютере | Проверьте, доступен ли установщик **Mockarty Desktop** для вашей системы на [странице загрузок](https://mockarty.ru/downloads). После установки выберите локальный режим или подключитесь к командному серверу или [Mockarty Cloud](https://cloud.mockarty.ru/). |
 | Запустить Community Server на своём компьютере | Запустите [один контейнер](#запуск-community-server-в-docker) или [серверный бинарник](#запуск-серверного-бинарника). |
 | Развернуть сервер для команды | Используйте [руководство по развёртыванию](https://mockarty.ru/docs/deployment-guide) и передайте команде HTTPS-адрес. |
 | Подключить кодер-раннер | Выберите опубликованный `mockarty-coder-runner` для своей платформы на [странице загрузок](https://mockarty.ru/downloads?lang=ru#coding-runner), сверьте контрольную сумму и [настройте доверие к серверу](https://mockarty.ru/docs/ai-components?lang=ru#настройка-доверия). |
@@ -137,7 +137,7 @@ docker compose -f deploy/docker-compose.community.yml up -d
 
 ### Запуск серверного бинарника
 
-Выберите [релиз GitHub](https://github.com/mockarty/releases/releases), в котором указана поддержка Community Server и есть `mockarty` для вашей ОС и процессора. Сверьте SHA‑256 файла с его строкой в `checksums.txt` того же релиза. На macOS и Linux назовите файл `mockarty`, откройте его каталог и выполните:
+Выберите [релиз GitHub](https://github.com/mockarty/releases/releases) с Community Server и скачайте архив `mockarty` для вашей ОС и процессора. Сверьте SHA‑256 архива с соответствующей строкой в `checksums.txt` того же релиза. Распакуйте архив, откройте каталог с файлом `mockarty` и выполните:
 
 ```bash
 chmod +x ./mockarty
